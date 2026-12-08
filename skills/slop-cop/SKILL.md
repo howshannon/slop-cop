@@ -11,7 +11,7 @@ description: >-
 license: MIT
 metadata:
   author: howshannon
-  version: "0.4.3"
+  version: "0.5.0"
 ---
 
 # Slop Cop
@@ -100,49 +100,61 @@ before deciding severity.
    tricolons, rhetorical questions, fragment stacks, punchline paragraphs, and
    repeated `label: conclusion` constructions. Three or more uses of one device
    is usually a structural problem.
-9. **Treat punctuation contextually.** One em dash is not evidence of anything.
+9. **Judge rhetoric in context.** For each candidate, test what the sentence
+   claims, what job it performs in its paragraph, and whether the same device
+   accumulates across the document. Use the nine rule IDs and decision tests in
+   [structures](references/prose-structures.md); a word or syntax match alone is
+   not a finding.
+10. **Treat punctuation contextually.** One em dash is not evidence of anything.
    Ticket repeated em dashes used as generic connectors or a substitute for
    sentence structure. Parentheses, colons, semicolons, emojis, checkmarks, and
    bold text can create the same density problem.
-10. **Use active voice when the actor matters.** Passive voice is valid when the
+11. **Use active voice when the actor matters.** Passive voice is valid when the
     actor is unknown, irrelevant, deliberately withheld, or the receiver is the
     focus. Inanimate subjects are also valid when they describe real causation.
-11. **Prefer concrete endings, not a mandatory formula.** Abstract sentences
+12. **Prefer concrete endings, not a mandatory formula.** Abstract sentences
     can explain implications; ticket conclusions that merely announce
     importance, insight, transformation, or “the takeaway” without adding
     information.
-12. **Vary rhythm naturally.** Do not enforce sentence-length quotas or
+13. **Vary rhythm naturally.** Do not enforce sentence-length quotas or
     “perplexity” targets. Ticket conspicuous repetition of sentence and
     paragraph shapes, including relentless staccato and repeated
     claim→explanation→punchline blocks.
-13. **Kill vague-hyperbole hooks.** Replace “most companies,” “what nobody tells
+14. **Kill vague-hyperbole hooks.** Replace “most companies,” “what nobody tells
     you,” and similar authority frames with a named population, source, or the
     concrete event.
-14. **Watch tic words in context.** “Actually,” “real,” “robust,” “seamless,”
+15. **Watch tic words in context.** “Actually,” “real,” “robust,” “seamless,”
     “durable,” “brief,” “flag,” and “the point” are tickets only when they add no
     meaning or repeat.
-15. **Do not package ordinary examples as brands.** Avoid unnecessary title
+16. **Do not package ordinary examples as brands.** Avoid unnecessary title
     case such as “The Idea Engine” unless it is a real name.
-16. **Do not moralize after every anecdote.** Let a concrete detail land unless
+17. **Do not moralize after every anecdote.** Let a concrete detail land unless
     interpretation adds a non-obvious, supportable consequence.
-17. **Preserve deliberate voice.** Fragments, clichés, slang, profanity, and
+18. **Preserve deliberate voice.** Fragments, clichés, slang, profanity, and
     unusual syntax may be intentional. Reduce repeated scaffolding without
     sanding the writer into generic corporate prose.
-18. **Remove model artifacts.** Delete pasted citation tokens, internal tool
+19. **Remove model artifacts.** Delete pasted citation tokens, internal tool
     markers, template placeholders, and unexplained generated metadata.
 
 ## Prose workflow
 
 1. Mark exclusion zones: supplied quotations, titles, code, and required legal
    or technical language.
-2. Tally repeated devices across the whole piece.
-3. List unsupported claims and missing specifics separately from style issues.
-4. Assign severity: **blocker** (fabrication/meaning change), **major**
+2. Evaluate sentence meaning, paragraph function, and document-level recurrence
+   in that order. Tally repeated devices across the whole piece.
+3. Record the applicable rule ID, quoted evidence, context, and counterevidence;
+   label borderline judgments low-confidence. Lexical or syntactic matches may
+   locate candidates, but they do not decide findings.
+4. List unsupported claims and missing specifics separately from style issues.
+5. Assign severity: **blocker** (fabrication/meaning change), **major**
    (repeated structure or unsupported authority), **minor** (local wording), or
    **note** (optional preference).
-5. In rewrite mode, make the smallest useful edit. Use brackets for missing
-   facts rather than inventing them.
-6. Re-run the tally and verify facts, quotations, links, numbers, and tone.
+6. In rewrite mode, make the smallest useful edit. Preserve factual meaning,
+   technical specificity, personality, humor, and intentional literary devices.
+   Prefer concrete actors, actions, conditions, and outcomes; use brackets for
+   missing facts rather than inventing them.
+7. Re-run the contextual pass and verify facts, quotations, links, numbers,
+   tone, and that the rewrite introduced no new rule violations.
 
 ## Scoring every review
 

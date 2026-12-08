@@ -71,11 +71,25 @@ Slop Cop reviews observable quality problems. It does **not** determine whether 
 
 | Beat | What it checks |
 |---|---|
-| **Prose** | Vague claims, unsupported authority, repeated rhetorical scaffolding, filler, empty emphasis, fabricated proximity, low-information conclusions, and pasted model artifacts |
+| **Prose** | Vague claims, unsupported authority, manufactured cadence and contrast, repeated rhetorical scaffolding, abstract agency, low-information conclusions, and pasted model artifacts |
 | **UI/design** | Generic SaaS composition, unsupported metrics or testimonials, fake interface chrome, meaningless dashboards, missing interaction states, dark patterns, and accessibility gaps |
 | **Code** | Happy-path-only logic, swallowed failures, fake fallbacks, missing validation, unsafe boundaries, unbounded retries, unnecessary abstractions, and weak tests |
 
 The skill loads only the references needed for the material under review.
+
+### Contextual rhetoric review
+
+Prose review runs at sentence, paragraph, and document scope. Slop Cop checks
+what a sentence claims, what job it performs in its paragraph, and whether the
+same move accumulates across the document. The contextual rules cover
+manufactured aphoristic cadence and profundity, rhetorical uniformity, forced
+end-weighting, manufactured contrast, abstract-agent personification, vague
+evaluative resolution, unnecessary clefts, and unnecessary abstraction.
+
+These are semantic judgments. A word, parse shape, punctuation mark, or regular
+expression can locate a candidate but cannot establish a violation. Legitimate
+metaphors, aphorisms, humor, literary devices, conditional statements, and
+meaningful contrasts remain valid when their context supports them.
 
 ## The two laws
 
@@ -250,6 +264,8 @@ dist/slop-cop.skill
 ```
 
 Benchmark fixtures and expectations live in [`benchmark/cases.yml`](benchmark/cases.yml).
+The versioned fixture contract covers sentence, paragraph, and document scope,
+including positive rewrites and negative controls.
 
 ## Credits
 
