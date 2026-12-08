@@ -45,7 +45,7 @@ These rules overlap with the established patterns below. Count one observable
 problem once at the highest applicable severity. Use the most specific rule ID
 and mention secondary evidence without deducting it again.
 
-## Binary contrasts — `manufactured-contrast`
+## Binary contrasts (`manufactured-contrast`)
 
 False drama from a telegraphed reversal. State Y directly; drop the negation.
 
@@ -63,7 +63,7 @@ False drama from a telegraphed reversal. State Y directly; drop the negation.
 
 Listing what something is *not* before revealing what it *is*, a rhetorical striptease. "Not a X... Not a Y... A Z." State Z. The reader doesn't need the runway.
 
-## Dramatic fragmentation — `manufactured-aphoristic-cadence`
+## Dramatic fragmentation (`manufactured-aphoristic-cadence`)
 
 Sentence fragments can turn a local observation into a staged maxim. "[Noun].
 That's it. That's the [thing].", "X. And Y. And Z.", and "This unlocks
@@ -105,7 +105,7 @@ A sentence that opens with a sweeping quantifier and often pairs it with a “th
 
 Leading with **Most, Many, Some, Every, Everyone,** or **Nobody** is not automatically wrong. Ticket it when the population is undefined, the claim is material, or the pattern repeats. Name the proportion or source when available; otherwise narrow the claim.
 
-## The generalizing-aphorism ending — `manufactured-profundity`
+## The generalizing-aphorism ending (`manufactured-profundity`)
 
 Capping a specific anecdote with a tidy universal moral that the evidence does not support.
 
@@ -123,7 +123,7 @@ detail stand.
 
 Announcing insight instead of delivering it. "What if [reframe]?", "Here's what I mean:", "Think about it:", "And that's okay." Make the point; let readers draw the conclusion.
 
-## False agency — `abstract-agent-personification`
+## False agency (`abstract-agent-personification`)
 
 Inanimate subjects are valid when they describe real causation. Ticket them only when the phrasing hides the responsible actor or turns an abstraction into a vague agent.
 
@@ -138,7 +138,7 @@ human subject when the process, document, market, or data is genuinely the
 relevant subject. Preserve deliberate personification used for humor or
 literary effect when readers can still identify the real actor and mechanism.
 
-## Vague evaluative resolution — `vague-evaluative-resolution`
+## Vague evaluative resolution (`vague-evaluative-resolution`)
 
 A sentence names a relationship and then resolves it with a verdict that cannot
 guide a decision: “where the review gets useful,” “a reason to look further,” or
@@ -151,7 +151,7 @@ criterion or action when the source supports it. Keep subjective evaluation
 when the subjectivity itself is the point, as in a review, joke, or personal
 reaction.
 
-## Unnecessary clefts — `unnecessary-cleft-construction`
+## Unnecessary clefts (`unnecessary-cleft-construction`)
 
 Clefts split a straightforward proposition to reserve emphasis for one part:
 “It is the handoff that causes the delay,” “What the report needs is a
@@ -164,7 +164,7 @@ mechanism can be named.
 Do not flag every `it is`, `what`, or `where` clause. Explain what emphasis the
 cleft manufactures and why the context does not need it.
 
-## Unnecessary abstraction — `unnecessary-abstraction`
+## Unnecessary abstraction (`unnecessary-abstraction`)
 
 Abstract nouns are necessary in technical and conceptual writing. Ticket them
 when they package a concrete task as a boundary, layer, space, posture, moment,
@@ -179,7 +179,7 @@ Keep established domain abstractions such as a database transaction boundary,
 network layer, state space, or trust relationship when they carry their precise
 technical meaning. The fix is specificity, not a ban on abstract nouns.
 
-## Forced endings — `forced-end-weighting`
+## Forced endings (`forced-end-weighting`)
 
 A writer can place important information last for clarity. Flag end-weighting
 when the final beat is an abstract moral, metaphor, reversal, or verdict whose
@@ -234,7 +234,7 @@ The recurring moves:
 
 **The fix:** count the moves. Keep the two strongest (usually the real thesis). Rewrite the rest as ordinary declarative sentences, and let at least a few paragraphs end without a punch. Add one genuinely long, breathing sentence. The specificity (real names, numbers, examples) is what you protect; the reversal-cadence is what you cut.
 
-## Repeated layout and cadence patterns — `rhetorical-uniformity`
+## Repeated layout and cadence patterns (`rhetorical-uniformity`)
 
 Use counts to make a quality judgment reproducible, but avoid fixed statistical
 claims that pretend to identify authorship.
