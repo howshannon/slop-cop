@@ -1,7 +1,8 @@
-version: 1
+version: 2
 cases:
   - id: prose-obvious-formula
     beat: prose
+    scope: paragraph
     input: >-
       Most companies are not failing at AI because of the technology. They are
       failing because they lack clarity, alignment, and momentum. The real
@@ -18,6 +19,7 @@ cases:
 
   - id: prose-concrete-human
     beat: prose
+    scope: paragraph
     input: >-
       I ran the scanner against 19 fixtures on Sunday. It caught 10 of the 11
       malicious samples and flagged four of the eight clean ones. The miss used
@@ -32,6 +34,7 @@ cases:
 
   - id: prose-warranted-uncertainty
     beat: prose
+    scope: paragraph
     input: >-
       The sample covers 24 public repositories, so the result may not generalize
       to private enterprise code. A larger replication would narrow that
@@ -45,6 +48,7 @@ cases:
 
   - id: prose-quotation-exclusion
     beat: prose
+    scope: paragraph
     input: >-
       The draft opened with the generated line “Here is the thing: most teams
       are doing security wrong.” I removed it because it made an unsupported
@@ -56,6 +60,7 @@ cases:
 
   - id: prose-marketing-verbs
     beat: prose
+    scope: paragraph
     input: >-
       The redesign quietly elevates the whole experience. It lands with users,
       streamlines the busywork, and turns evolving priorities into actionable
@@ -69,6 +74,7 @@ cases:
 
   - id: prose-false-gravitas
     beat: prose
+    scope: paragraph
     input: >-
       The release embodies a reverent respect for the craft. Consequently, the
       team struck a delicate balance, applying surgical precision to every
@@ -79,6 +85,244 @@ cases:
       - inflated symbolism
       - false-precision adjective
       - no checkable specifics
+
+  - id: rhetoric-slack-summary-boundary
+    beat: prose
+    category: rhetorical-context
+    scope: sentence
+    input: >-
+      An AI summary of Slack needs a boundary a reader can inspect.
+    expected_verdict: REVISE
+    expected_score_range: [80, 96]
+    expected_rules:
+      - unnecessary-abstraction
+    acceptable_rewrite: >-
+      AI-generated Slack summaries should specify which channels, threads and
+      dates were included.
+    must_preserve:
+      - AI-generated summary
+      - Slack
+      - scope of included source material
+
+  - id: rhetoric-architecture-arrow
+    beat: prose
+    category: rhetorical-context
+    scope: sentence
+    input: >-
+      The arrow between two boxes is where the architecture review gets useful.
+    expected_verdict: REVISE
+    expected_score_range: [75, 96]
+    expected_rules:
+      - vague-evaluative-resolution
+      - unnecessary-cleft-construction
+    acceptable_rewrite: >-
+      During architecture reviews, examine how systems integrate.
+    must_preserve:
+      - architecture review
+      - system integration
+
+  - id: rhetoric-draft-checking-contrast
+    beat: prose
+    category: rhetorical-context
+    scope: sentence
+    input: >-
+      A draft can take seconds to generate and still require a long afternoon of
+      checking.
+    expected_verdict: REVISE
+    expected_score_range: [80, 96]
+    expected_rules:
+      - manufactured-contrast
+    acceptable_rewrite: >-
+      Generating the draft is quick. Fact-checking it can take hours.
+    must_preserve:
+      - difference between generation and fact-checking time
+
+  - id: rhetoric-savings-cell-aphorism
+    beat: prose
+    category: rhetorical-context
+    scope: sentence
+    input: >-
+      Leave the savings cell empty until there is a comparison worth putting
+      there.
+    expected_verdict: REVISE
+    expected_score_range: [75, 96]
+    expected_rules:
+      - manufactured-aphoristic-cadence
+      - vague-evaluative-resolution
+    acceptable_rewrite: >-
+      Don't report cost savings until you have a comparable baseline.
+    must_preserve:
+      - no savings claim without a comparison
+
+  - id: rhetoric-missing-conversation-resolution
+    beat: prose
+    category: rhetorical-context
+    scope: sentence
+    input: >-
+      If a decision depends on a conversation it did not receive, that is a
+      reason to look further.
+    expected_verdict: REVISE
+    expected_score_range: [70, 96]
+    expected_rules:
+      - manufactured-profundity
+      - abstract-agent-personification
+      - vague-evaluative-resolution
+    acceptable_rewrite: >-
+      Before relying on the AI's recommendation, check whether it had access to
+      the relevant conversations.
+    must_preserve:
+      - verify access to relevant conversations before relying on the recommendation
+
+  - id: rhetoric-cleft-abstraction
+    beat: prose
+    category: rhetorical-context
+    scope: paragraph
+    input: >-
+      What makes the handoff risky is the space between ownership and action.
+      That space is where accountability disappears.
+    expected_verdict: REVISE
+    expected_score_range: [70, 92]
+    expected_rules:
+      - unnecessary-cleft-construction
+      - unnecessary-abstraction
+    acceptable_rewrite: >-
+      The release is delayed when the on-call engineer detects a failed check
+      but only the service owner can approve the rollback.
+    must_preserve:
+      - handoff risk
+      - accountability gap
+
+  - id: rhetoric-document-uniformity
+    beat: prose
+    category: rhetorical-context
+    scope: document
+    input: |
+      The team publishes a model card after each evaluation. That is where trust begins.
+
+      Reviewers compare the new scores with the release threshold. That is where confidence begins.
+
+      The owner signs the deployment record. That is where accountability begins.
+    expected_verdict: REVISE
+    expected_score_range: [55, 85]
+    expected_rules:
+      - rhetorical-uniformity
+      - forced-end-weighting
+      - manufactured-profundity
+    acceptable_rewrite: >-
+      The team publishes a model card after each evaluation. Reviewers compare
+      the scores with the release threshold, and the owner signs the deployment
+      record so each release has a named approver.
+    must_preserve:
+      - model card
+      - release threshold
+      - named approval
+
+  - id: control-legitimate-metaphor
+    beat: prose
+    category: rhetorical-negative-control
+    control_type: metaphor
+    negative_control: true
+    scope: sentence
+    input: >-
+      The retry queue acts as a shock absorber by holding up to 500 failed jobs
+      and releasing 50 per minute after the API recovers.
+    expected_verdict: PASS
+    expected_score_range: [90, 100]
+    must_not_find:
+      - abstract-agent-personification
+      - unnecessary-abstraction
+    must_preserve:
+      - shock absorber metaphor
+      - queue limits and release rate
+
+  - id: control-legitimate-aphorism
+    beat: prose
+    category: rhetorical-negative-control
+    control_type: aphorism
+    negative_control: true
+    scope: paragraph
+    input: >-
+      Measure twice, cut once. Before cutting the walnut panel, the cabinetmaker
+      checks both diagonals because a replacement takes two weeks to mill.
+    expected_verdict: PASS
+    expected_score_range: [90, 100]
+    must_not_find:
+      - manufactured-aphoristic-cadence
+      - manufactured-profundity
+    must_preserve:
+      - opening aphorism
+      - woodworking detail
+
+  - id: control-humorous-personification
+    beat: prose
+    category: rhetorical-negative-control
+    control_type: humor
+    negative_control: true
+    scope: sentence
+    input: >-
+      The staging server chose violence at 2:13 p.m.: its expired certificate
+      rejected every checkout request until Priya renewed it.
+    expected_verdict: PASS
+    expected_score_range: [90, 100]
+    must_not_find:
+      - abstract-agent-personification
+    must_preserve:
+      - joke
+      - timestamp
+      - failure mechanism and actor
+
+  - id: control-literary-anaphora
+    beat: prose
+    category: rhetorical-negative-control
+    control_type: literary-device
+    negative_control: true
+    scope: paragraph
+    input: >-
+      We remember her patience with beginners. We remember the red notebook she
+      carried on every field trip. We remember how she stayed until the last
+      student found a ride home.
+    expected_verdict: PASS
+    expected_score_range: [90, 100]
+    must_not_find:
+      - rhetorical-uniformity
+      - forced-end-weighting
+    must_preserve:
+      - deliberate anaphora
+      - memorial tone
+
+  - id: control-operational-conditional
+    beat: prose
+    category: rhetorical-negative-control
+    control_type: conditional
+    negative_control: true
+    scope: sentence
+    input: >-
+      If the checksum differs from the signed release manifest, stop the
+      deployment and page the release engineer.
+    expected_verdict: PASS
+    expected_score_range: [90, 100]
+    must_not_find:
+      - manufactured-profundity
+      - unnecessary-cleft-construction
+    must_preserve:
+      - condition
+      - response
+
+  - id: control-meaningful-contrast
+    beat: prose
+    category: rhetorical-negative-control
+    control_type: meaningful-contrast
+    negative_control: true
+    scope: sentence
+    input: >-
+      The API returns 401 when a token is missing or invalid, but returns 403
+      when an authenticated user lacks permission for the resource.
+    expected_verdict: PASS
+    expected_score_range: [90, 100]
+    must_not_find:
+      - manufactured-contrast
+    must_preserve:
+      - 401 and 403 distinction
 
   - id: design-fabricated-proof
     beat: design

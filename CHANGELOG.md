@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- Expanded prose review from lexical and local structural checks to nine named
+  contextual rules covering semantic, rhetorical, and document-level patterns.
+- Added sentence, paragraph, and document evaluation guidance, cumulative
+  device tallies, contextual counterevidence, and remediation safeguards for
+  facts, technical specificity, personality, humor, and literary devices.
+- Upgraded the benchmark contract to schema version 2 with all five requested
+  before/after fixtures, full positive rule coverage, and negative controls for
+  metaphor, aphorism, humor, literary devices, conditionals, and meaningful
+  contrast.
+- Strengthened benchmark validation and updated the OpenAI prompt, README, and
+  skill metadata for version 0.5.0.
 - Added offenders to `references/prose-phrases.md`: elevate, shift, land,
   evolve/evolving, actionable, curious, and quietly (false understatement).
 - Added a `prose-marketing-verbs` benchmark fixture covering the new entries.
